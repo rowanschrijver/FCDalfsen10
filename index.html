@@ -43,8 +43,11 @@
         <h1 class="text-xl md:text-2xl font-bold flex items-center gap-2">
           <i class="fa-solid fa-futbol"></i> TeamManager Pro
         </h1>
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5">
           <span id="sync-status" class="text-[10px] bg-amber-800 px-2.5 py-1 rounded-full text-amber-200">Verbinden...</span>
+          <button id="btn-full-reset" title="Volledige Reset" class="text-xs bg-rose-600 hover:bg-rose-700 px-3 py-1.5 rounded-lg text-white transition cursor-pointer flex items-center gap-1 font-medium">
+            <i class="fa-solid fa-rotate-right"></i> Reset Alles
+          </button>
           <button id="btn-logout" class="text-xs bg-emerald-800 hover:bg-emerald-900 px-3 py-1.5 rounded-lg text-emerald-100 transition cursor-pointer">
             <i class="fa-solid fa-right-from-bracket"></i> Uitloggen
           </button>
@@ -93,7 +96,7 @@
             <i class="fa-solid fa-users text-emerald-600"></i> Selectie (<span id="player-count">0</span>)
           </h2>
           <button id="btn-reset-players" class="text-[11px] text-emerald-600 hover:underline font-medium cursor-pointer">
-            Reset Aanwezigheid
+            Reset Aanwezigheid & Leenspelers
           </button>
         </div>
 
@@ -117,10 +120,13 @@
           <h2 class="font-bold text-slate-700 flex items-center gap-2 text-sm uppercase tracking-wider">
             <i class="fa-solid fa-chess-board text-emerald-600"></i> Opstelling & Bank
           </h2>
-          <select id="formation-select" onchange="triggerAutoSave()" class="text-xs p-1.5 border border-slate-300 rounded-lg font-medium cursor-pointer">
-            <option value="4-3-3" selected>Formatie: 4-3-3</option>
-            <option value="4-4-2">Formatie: 4-4-2</option>
-          </select>
+          <div class="flex items-center gap-3">
+            <button onclick="resetFormation()" class="text-[11px] text-emerald-600 hover:underline font-medium cursor-pointer">Reset Opstelling</button>
+            <select id="formation-select" onchange="triggerAutoSave()" class="text-xs p-1.5 border border-slate-300 rounded-lg font-medium cursor-pointer">
+              <option value="4-3-3" selected>Formatie: 4-3-3</option>
+              <option value="4-4-2">Formatie: 4-4-2</option>
+            </select>
+          </div>
         </div>
         <p class="text-[11px] text-slate-500 mb-4 italic">💡 Tik op een positie op het veld om een speler te kiezen.</p>
 
@@ -141,9 +147,12 @@
 
       <!-- 4. TAKEN VAN DE WEEK -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4">
-        <h2 class="font-bold text-slate-700 flex items-center gap-2 text-sm uppercase tracking-wider">
-          <i class="fa-solid fa-list-check text-emerald-600"></i> Taken van de Week
-        </h2>
+        <div class="flex justify-between items-center">
+          <h2 class="font-bold text-slate-700 flex items-center gap-2 text-sm uppercase tracking-wider">
+            <i class="fa-solid fa-list-check text-emerald-600"></i> Taken van de Week
+          </h2>
+          <button onclick="resetTasks()" class="text-[11px] text-emerald-600 hover:underline font-medium cursor-pointer">Reset Taken</button>
+        </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
           <div>
@@ -277,7 +286,7 @@
 
     let appState = {
       match: { opponent: 'Tegenstander FC', type: 'Uit', date: '', time: '14:30', meet: '13:15' },
-      players: defaultPlayers,
+      players: JSON.parse(JSON.stringify(defaultPlayers)),
       tasks: { wash: [], corvee: [], drivers: [], gang: [], fluit_jongens: [], fluit_meiden: [], tijd_jongens: '', tijd_meiden: '' },
       formation: '4-3-3'
     };
@@ -301,7 +310,7 @@
 
         if (data && data.data && data.data.match) {
           appState = data.data;
-          // Zorg dat Rowan er altijd bij staat
+          // Zorg dat Rowan en vaste spelers er altijd bij staan
           defaultPlayers.forEach(dp => {
             if (!appState.players.some(p => p.name === dp.name)) {
               appState.players.push(dp);
@@ -405,7 +414,8 @@
           </div>
           <select onchange="updateStatus(${p.id}, this.value)" class="text-xs p-1 rounded border bg-white text-slate-700 font-medium no-underline cursor-pointer">
             <option value="aanwezig" ${p.status === 'aanwezig' ? 'selected' : ''}>Aanwezig</option>
-            <option value="afwezig" ${p.status === 'afwezig' ? 'selected' : ''}>Afwezig</option>
+            <option value="afwezig_geoorloofd" ${p.status === 'afwezig_geoorloofd' ? 'selected' : ''}>Afw. (Geoorloofd)</option>
+            <option value="afwezig_ongeoorloofd" ${p.status === 'afwezig_ongeoorloofd' ? 'selected' : ''}>Afw. (Ongeoorloofd)</option>
             <option value="geblesseerd" ${p.status === 'geblesseerd' ? 'selected' : ''}>Geblesseerd</option>
           </select>
         `;
@@ -423,10 +433,34 @@
       triggerAutoSave();
     };
 
+    // Reset selectie en verwijder gastspeler/leenspelers
     document.getElementById('btn-reset-players').addEventListener('click', () => {
-      appState.players = appState.players.map(p => ({ ...p, status: 'aanwezig', assignedPos: null }));
+      appState.players = JSON.parse(JSON.stringify(defaultPlayers));
       triggerAutoSave();
     });
+
+    // Volledige pagina reset
+    document.getElementById('btn-full-reset').addEventListener('click', () => {
+      if (confirm('Weet je zeker dat je alles wilt resetten (wedstrijdgegevens, selectie, opstelling en taken)?')) {
+        appState = {
+          match: { opponent: 'Tegenstander FC', type: 'Uit', date: '', time: '14:30', meet: '13:15' },
+          players: JSON.parse(JSON.stringify(defaultPlayers)),
+          tasks: { wash: [], corvee: [], drivers: [], gang: [], fluit_jongens: [], fluit_meiden: [], tijd_jongens: '', tijd_meiden: '' },
+          formation: '4-3-3'
+        };
+        triggerAutoSave();
+      }
+    });
+
+    window.resetFormation = function() {
+      appState.players = appState.players.map(p => ({ ...p, assignedPos: null }));
+      triggerAutoSave();
+    }
+
+    window.resetTasks = function() {
+      appState.tasks = { wash: [], corvee: [], drivers: [], gang: [], fluit_jongens: [], fluit_meiden: [], tijd_jongens: '', tijd_meiden: '' };
+      triggerAutoSave();
+    }
 
     document.getElementById('add-player-form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -460,6 +494,14 @@
         KEEPER: ['K']
       }
     };
+
+    function getPosTypeOfSlot(slotCode) {
+      const form = formations[appState.formation];
+      for (let type in form) {
+        if (form[type].includes(slotCode)) return type;
+      }
+      return '';
+    }
 
     function renderPitchAndBench() {
       const activePlayers = appState.players.filter(p => p.status === 'aanwezig');
@@ -529,6 +571,15 @@
       list.innerHTML = '';
 
       const activePlayers = appState.players.filter(p => p.status === 'aanwezig');
+      const targetPosType = getPosTypeOfSlot(slotCode);
+
+      // Sorteer spelers: passende positie bovenaan, daarna alfabetisch
+      activePlayers.sort((a, b) => {
+        const aMatch = a.pos === targetPosType ? 0 : 1;
+        const bMatch = b.pos === targetPosType ? 0 : 1;
+        if (aMatch !== bMatch) return aMatch - bMatch;
+        return a.name.localeCompare(b.name);
+      });
 
       if (currentAssignedPlayer) {
         const clearBtn = document.createElement('button');
@@ -544,9 +595,10 @@
 
       activePlayers.forEach(p => {
         if (!p.assignedPos || p.assignedPos === slotCode) {
+          const isMatch = p.pos === targetPosType;
           const pBtn = document.createElement('button');
-          pBtn.className = `w-full text-left p-2 rounded-lg border text-xs font-medium flex justify-between items-center cursor-pointer ${p.assignedPos === slotCode ? 'bg-amber-100 border-amber-300 text-slate-900' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}`;
-          pBtn.innerHTML = `<span>${p.name}</span> <span class="text-[10px] text-slate-400">(${p.pos})</span>`;
+          pBtn.className = `w-full text-left p-2 rounded-lg border text-xs font-medium flex justify-between items-center cursor-pointer ${p.assignedPos === slotCode ? 'bg-amber-100 border-amber-300 text-slate-900' : isMatch ? 'bg-emerald-50 border-emerald-200 hover:bg-emerald-100 text-slate-900' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}`;
+          pBtn.innerHTML = `<span>${p.name}</span> <span class="text-[10px] ${isMatch ? 'text-emerald-700 font-bold' : 'text-slate-400'}">(${p.pos})</span>`;
           pBtn.onclick = () => {
             appState.players = appState.players.map(pl => pl.assignedPos === slotCode ? { ...pl, assignedPos: null } : pl);
             appState.players = appState.players.map(pl => pl.id === p.id ? { ...pl, assignedPos: slotCode } : pl);
@@ -619,7 +671,15 @@
       const fMeidenTekst = appState.tasks.fluit_meiden.length > 0 ? `${fMeiden}${tMeiden}` : 'N.v.t.';
 
       const aanwezig = appState.players.filter(p => p.status === 'aanwezig').map(p => p.name).join(', ');
-      const afwezig = appState.players.filter(p => p.status !== 'aanwezig').map(p => `${p.name} (${p.status})`).join(', ');
+      const afwGeoorloofd = appState.players.filter(p => p.status === 'afwezig_geoorloofd').map(p => p.name).join(', ');
+      const afwOngeoorloofd = appState.players.filter(p => p.status === 'afwezig_ongeoorloofd').map(p => p.name).join(', ');
+      const geblesseerd = appState.players.filter(p => p.status === 'geblesseerd').map(p => p.name).join(', ');
+
+      let afwezigTekst = [];
+      if (afwGeoorloofd) afwezigTekst.push(`Geoorloofd (G): ${afwGeoorloofd}`);
+      if (afwOngeoorloofd) afwezigTekst.push(`Ongeoorloofd (O): ${afwOngeoorloofd}`);
+      if (geblesseerd) afwezigTekst.push(`Geblesseerd: ${geblesseerd}`);
+      const afwezigSamenvatting = afwezigTekst.length > 0 ? afwezigTekst.join('\n• ') : 'Niemand';
 
       const text = `⚽ *WEDSTRIJD INFORMATIE* ⚽\n` +
         `--------------------------------\n` +
@@ -633,8 +693,8 @@
         `🧹 *Gangen Vegen:* ${gang}\n` +
         `🚩 *Fluiten Jongens:* ${fJongensTekst}\n` +
         `🚩 *Fluiten Meiden:* ${fMeidenTekst}\n\n` +
-        `✅ *Aanwezig:* ${aanwezig || 'Niemand'}\n` +
-        `❌ *Afwezig/Geblesseerd:* ${afwezig || 'Niemand'}\n\n` +
+        `✅ *Aanwezig (${appState.players.filter(p => p.status === 'aanwezig').length}):* ${aanwezig || 'Niemand'}\n` +
+        `❌ *Afwezigheid:*\n• ${afwezigSamenvatting}\n\n` +
         `Tot de wedstrijd! ⚽🔥`;
 
       navigator.clipboard.writeText(text).then(() => {
