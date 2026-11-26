@@ -155,43 +155,77 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <!-- Wassen -->
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1">🧺 Wassen</label>
             <div id="tags-wash" class="flex flex-wrap gap-1.5 mb-1.5"></div>
             <input type="text" placeholder="Typ naam + Enter" onkeydown="addTag(event, 'wash')" class="w-full p-1.5 text-xs border border-slate-300 rounded-lg">
           </div>
+          <!-- Corvee -->
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1">🧹 Corvee</label>
             <div id="tags-corvee" class="flex flex-wrap gap-1.5 mb-1.5"></div>
             <input type="text" placeholder="Typ naam + Enter" onkeydown="addTag(event, 'corvee')" class="w-full p-1.5 text-xs border border-slate-300 rounded-lg">
           </div>
+          <!-- Rijden -->
           <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">🚗 Rijden</label>
-            <div id="tags-drivers" class="flex flex-wrap gap-1.5 mb-1.5"></div>
-            <input type="text" placeholder="Typ naam + Enter" onkeydown="addTag(event, 'drivers')" class="w-full p-1.5 text-xs border border-slate-300 rounded-lg">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-semibold text-slate-500">🚗 Rijden</label>
+              <label class="text-xs text-slate-600 flex items-center gap-1 cursor-pointer">
+                <input type="checkbox" id="nvt-drivers" onchange="toggleNvt('drivers')" class="rounded"> n.v.t.
+              </label>
+            </div>
+            <div id="container-drivers" class="space-y-2">
+              <div id="tags-drivers" class="flex flex-wrap gap-1.5 mb-1.5"></div>
+              <input type="text" placeholder="Typ naam + Enter" onkeydown="addTag(event, 'drivers')" class="w-full p-1.5 text-xs border border-slate-300 rounded-lg">
+            </div>
           </div>
+          <!-- Gangen Vegen -->
           <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">🧹 Gangen Vegen</label>
-            <div id="tags-gang" class="flex flex-wrap gap-1.5 mb-1.5"></div>
-            <input type="text" placeholder="Typ naam + Enter" onkeydown="addTag(event, 'gang')" class="w-full p-1.5 text-xs border border-slate-300 rounded-lg">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-semibold text-slate-500">🧹 Gangen Vegen</label>
+              <label class="text-xs text-slate-600 flex items-center gap-1 cursor-pointer">
+                <input type="checkbox" id="nvt-gang" onchange="toggleNvt('gang')" class="rounded"> n.v.t.
+              </label>
+            </div>
+            <div id="container-gang" class="space-y-2">
+              <div id="tags-gang" class="flex flex-wrap gap-1.5 mb-1.5"></div>
+              <input type="text" placeholder="Typ naam + Enter" onkeydown="addTag(event, 'gang')" class="w-full p-1.5 text-xs border border-slate-300 rounded-lg">
+            </div>
           </div>
         </div>
 
         <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <!-- Fluiten Jongens -->
           <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">🚩 Fluiten Jongens</label>
-            <div id="tags-fluit_jongens" class="flex flex-wrap gap-1.5 mb-1.5"></div>
-            <div class="flex gap-2">
-              <input type="text" placeholder="Naam + Enter" onkeydown="addTag(event, 'fluit_jongens')" class="w-2/3 p-1.5 text-xs border border-slate-300 rounded-lg">
-              <input type="time" id="tijd-jongens" onchange="triggerAutoSave()" class="w-1/3 p-1.5 text-xs border border-slate-300 rounded-lg">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-semibold text-slate-500">🚩 Fluiten Jongens</label>
+              <label class="text-xs text-slate-600 flex items-center gap-1 cursor-pointer">
+                <input type="checkbox" id="nvt-fluit_jongens" onchange="toggleNvt('fluit_jongens')" class="rounded"> n.v.t.
+              </label>
+            </div>
+            <div id="container-fluit_jongens" class="space-y-2">
+              <input type="text" id="fluit-jongens-naam" placeholder="Naam scheidsrechter" oninput="triggerAutoSave()" class="w-full p-1.5 text-xs border border-slate-300 rounded-lg">
+              <div class="flex gap-2">
+                <input type="text" id="fluit-jongens-team" placeholder="Welk team" oninput="triggerAutoSave()" class="w-2/3 p-1.5 text-xs border border-slate-300 rounded-lg">
+                <input type="time" id="fluit-jongens-tijd" onchange="triggerAutoSave()" class="w-1/3 p-1.5 text-xs border border-slate-300 rounded-lg">
+              </div>
             </div>
           </div>
+          <!-- Fluiten Meiden -->
           <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">🚩 Fluiten Meiden</label>
-            <div id="tags-fluit_meiden" class="flex flex-wrap gap-1.5 mb-1.5"></div>
-            <div class="flex gap-2">
-              <input type="text" placeholder="Naam + Enter" onkeydown="addTag(event, 'fluit_meiden')" class="w-2/3 p-1.5 text-xs border border-slate-300 rounded-lg">
-              <input type="time" id="tijd-meiden" onchange="triggerAutoSave()" class="w-1/3 p-1.5 text-xs border border-slate-300 rounded-lg">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-semibold text-slate-500">🚩 Fluiten Meiden</label>
+              <label class="text-xs text-slate-600 flex items-center gap-1 cursor-pointer">
+                <input type="checkbox" id="nvt-fluit_meiden" onchange="toggleNvt('fluit_meiden')" class="rounded"> n.v.t.
+              </label>
+            </div>
+            <div id="container-fluit_meiden" class="space-y-2">
+              <input type="text" id="fluit-meiden-naam" placeholder="Naam scheidsrechter" oninput="triggerAutoSave()" class="w-full p-1.5 text-xs border border-slate-300 rounded-lg">
+              <div class="flex gap-2">
+                <input type="text" id="fluit-meiden-team" placeholder="Welk team" oninput="triggerAutoSave()" class="w-2/3 p-1.5 text-xs border border-slate-300 rounded-lg">
+                <input type="time" id="fluit-meiden-tijd" onchange="triggerAutoSave()" class="w-1/3 p-1.5 text-xs border border-slate-300 rounded-lg">
+              </div>
             </div>
           </div>
         </div>
@@ -287,7 +321,12 @@
     let appState = {
       match: { opponent: 'Tegenstander FC', type: 'Uit', date: '', time: '14:30', meet: '13:15' },
       players: JSON.parse(JSON.stringify(defaultPlayers)),
-      tasks: { wash: [], corvee: [], drivers: [], gang: [], fluit_jongens: [], fluit_meiden: [], tijd_jongens: '', tijd_meiden: '' },
+      tasks: { 
+        wash: [], corvee: [], drivers: [], gang: [], 
+        fluit_jongens_nvt: false, fluit_jongens_naam: '', fluit_jongens_team: '', fluit_jongens_tijd: '', 
+        fluit_meiden_nvt: false, fluit_meiden_naam: '', fluit_meiden_team: '', fluit_meiden_tijd: '',
+        drivers_nvt: false, gang_nvt: false
+      },
       formation: '4-3-3'
     };
 
@@ -310,7 +349,9 @@
 
         if (data && data.data && data.data.match) {
           appState = data.data;
-          // Zorg dat Rowan en vaste spelers er altijd bij staan
+          if (!appState.tasks) {
+            appState.tasks = { wash: [], corvee: [], drivers: [], gang: [], fluit_jongens_nvt: false, fluit_jongens_naam: '', fluit_jongens_team: '', fluit_jongens_tijd: '', fluit_meiden_nvt: false, fluit_meiden_naam: '', fluit_meiden_team: '', fluit_meiden_tijd: '', drivers_nvt: false, gang_nvt: false };
+          }
           defaultPlayers.forEach(dp => {
             if (!appState.players.some(p => p.name === dp.name)) {
               appState.players.push(dp);
@@ -349,8 +390,14 @@
       appState.match.time = document.getElementById('match-time').value;
       appState.match.meet = document.getElementById('meet-time').value;
       appState.formation = document.getElementById('formation-select').value;
-      appState.tasks.tijd_jongens = document.getElementById('tijd-jongens').value;
-      appState.tasks.tijd_meiden = document.getElementById('tijd-meiden').value;
+      
+      appState.tasks.fluit_jongens_naam = document.getElementById('fluit-jongens-naam').value;
+      appState.tasks.fluit_jongens_team = document.getElementById('fluit-jongens-team').value;
+      appState.tasks.fluit_jongens_tijd = document.getElementById('fluit-jongens-tijd').value;
+      
+      appState.tasks.fluit_meiden_naam = document.getElementById('fluit-meiden-naam').value;
+      appState.tasks.fluit_meiden_team = document.getElementById('fluit-meiden-team').value;
+      appState.tasks.fluit_meiden_tijd = document.getElementById('fluit-meiden-tijd').value;
 
       renderPitchAndBench();
       renderList();
@@ -377,6 +424,19 @@
       }, 300);
     }
 
+    window.toggleNvt = function(key) {
+      const checkbox = document.getElementById(`nvt-${key}`);
+      appState.tasks[`${key}_nvt`] = checkbox.checked;
+      
+      const container = document.getElementById(`container-${key}`);
+      if (checkbox.checked) {
+        container.classList.add('hidden');
+      } else {
+        container.classList.remove('hidden');
+      }
+      triggerAutoSave();
+    };
+
     function renderAll() {
       document.getElementById('match-opponent').value = appState.match.opponent || '';
       document.getElementById('match-type').value = appState.match.type || 'Uit';
@@ -384,8 +444,25 @@
       document.getElementById('match-time').value = appState.match.time || '14:30';
       document.getElementById('meet-time').value = appState.match.meet || '13:15';
       document.getElementById('formation-select').value = appState.formation || '4-3-3';
-      document.getElementById('tijd-jongens').value = appState.tasks.tijd_jongens || '';
-      document.getElementById('tijd-meiden').value = appState.tasks.tijd_meiden || '';
+      
+      document.getElementById('fluit-jongens-naam').value = appState.tasks.fluit_jongens_naam || '';
+      document.getElementById('fluit-jongens-team').value = appState.tasks.fluit_jongens_team || '';
+      document.getElementById('fluit-jongens-tijd').value = appState.tasks.fluit_jongens_tijd || '';
+      
+      document.getElementById('fluit-meiden-naam').value = appState.tasks.fluit_meiden_naam || '';
+      document.getElementById('fluit-meiden-team').value = appState.tasks.fluit_meiden_team || '';
+      document.getElementById('fluit-meiden-tijd').value = appState.tasks.fluit_meiden_tijd || '';
+
+      ['drivers', 'gang', 'fluit_jongens', 'fluit_meiden'].forEach(k => {
+        const isNvt = !!appState.tasks[`${k}_nvt`];
+        const cb = document.getElementById(`nvt-${k}`);
+        if(cb) cb.checked = isNvt;
+        const container = document.getElementById(`container-${k}`);
+        if(container) {
+          if(isNvt) container.classList.add('hidden');
+          else container.classList.remove('hidden');
+        }
+      });
 
       renderList();
       renderPitchAndBench();
@@ -433,19 +510,17 @@
       triggerAutoSave();
     };
 
-    // Reset selectie en verwijder gastspeler/leenspelers
     document.getElementById('btn-reset-players').addEventListener('click', () => {
       appState.players = JSON.parse(JSON.stringify(defaultPlayers));
       triggerAutoSave();
     });
 
-    // Volledige pagina reset
     document.getElementById('btn-full-reset').addEventListener('click', () => {
       if (confirm('Weet je zeker dat je alles wilt resetten (wedstrijdgegevens, selectie, opstelling en taken)?')) {
         appState = {
           match: { opponent: 'Tegenstander FC', type: 'Uit', date: '', time: '14:30', meet: '13:15' },
           players: JSON.parse(JSON.stringify(defaultPlayers)),
-          tasks: { wash: [], corvee: [], drivers: [], gang: [], fluit_jongens: [], fluit_meiden: [], tijd_jongens: '', tijd_meiden: '' },
+          tasks: { wash: [], corvee: [], drivers: [], gang: [], fluit_jongens_nvt: false, fluit_jongens_naam: '', fluit_jongens_team: '', fluit_jongens_tijd: '', fluit_meiden_nvt: false, fluit_meiden_naam: '', fluit_meiden_team: '', fluit_meiden_tijd: '', drivers_nvt: false, gang_nvt: false },
           formation: '4-3-3'
         };
         triggerAutoSave();
@@ -458,7 +533,7 @@
     }
 
     window.resetTasks = function() {
-      appState.tasks = { wash: [], corvee: [], drivers: [], gang: [], fluit_jongens: [], fluit_meiden: [], tijd_jongens: '', tijd_meiden: '' };
+      appState.tasks = { wash: [], corvee: [], drivers: [], gang: [], fluit_jongens_nvt: false, fluit_jongens_naam: '', fluit_jongens_team: '', fluit_jongens_tijd: '', fluit_meiden_nvt: false, fluit_meiden_naam: '', fluit_meiden_team: '', fluit_meiden_tijd: '', drivers_nvt: false, gang_nvt: false };
       triggerAutoSave();
     }
 
@@ -573,7 +648,6 @@
       const activePlayers = appState.players.filter(p => p.status === 'aanwezig');
       const targetPosType = getPosTypeOfSlot(slotCode);
 
-      // Sorteer spelers: passende positie bovenaan, daarna alfabetisch
       activePlayers.sort((a, b) => {
         const aMatch = a.pos === targetPosType ? 0 : 1;
         const bMatch = b.pos === targetPosType ? 0 : 1;
@@ -634,7 +708,7 @@
     }
 
     function renderTasks() {
-      ['wash', 'corvee', 'drivers', 'gang', 'fluit_jongens', 'fluit_meiden'].forEach(key => {
+      ['wash', 'corvee', 'drivers', 'gang'].forEach(key => {
         const container = document.getElementById(`tags-${key}`);
         if (!container) return;
         container.innerHTML = '';
@@ -655,20 +729,31 @@
       const time = appState.match.time || '-';
       const meet = appState.match.meet || '-';
 
-      const formatTask = (arr) => arr && arr.length > 0 ? arr.join(', ') : 'Nog indelen';
+      const formatTask = (arr, isNvt) => {
+        if (isNvt) return 'N.v.t.';
+        return arr && arr.length > 0 ? arr.join(', ') : 'Nog indelen';
+      };
 
-      const wash = formatTask(appState.tasks.wash);
-      const corvee = formatTask(appState.tasks.corvee);
-      const drivers = formatTask(appState.tasks.drivers);
-      const gang = formatTask(appState.tasks.gang);
+      const wash = formatTask(appState.tasks.wash, false);
+      const corvee = formatTask(appState.tasks.corvee, false);
+      const drivers = formatTask(appState.tasks.drivers, appState.tasks.drivers_nvt);
+      const gang = formatTask(appState.tasks.gang, appState.tasks.gang_nvt);
 
-      const fJongens = formatTask(appState.tasks.fluit_jongens);
-      const tJongens = appState.tasks.tijd_jongens ? ` (${appState.tasks.tijd_jongens})` : '';
-      const fJongensTekst = appState.tasks.fluit_jongens.length > 0 ? `${fJongens}${tJongens}` : 'N.v.t.';
+      let fJongensTekst = 'N.v.t.';
+      if (!appState.tasks.fluit_jongens_nvt) {
+        const naam = appState.tasks.fluit_jongens_naam || 'Nog indelen';
+        const team = appState.tasks.fluit_jongens_team ? ` (${appState.tasks.fluit_jongens_team})` : '';
+        const tijd = appState.tasks.fluit_jongens_tijd ? ` om ${appState.tasks.fluit_jongens_tijd} uur` : '';
+        fJongensTekst = `${naam}${team}${tijd}`;
+      }
 
-      const fMeiden = formatTask(appState.tasks.fluit_meiden);
-      const tMeiden = appState.tasks.tijd_meiden ? ` (${appState.tasks.tijd_meiden})` : '';
-      const fMeidenTekst = appState.tasks.fluit_meiden.length > 0 ? `${fMeiden}${tMeiden}` : 'N.v.t.';
+      let fMeidenTekst = 'N.v.t.';
+      if (!appState.tasks.fluit_meiden_nvt) {
+        const naam = appState.tasks.fluit_meiden_naam || 'Nog indelen';
+        const team = appState.tasks.fluit_meiden_team ? ` (${appState.tasks.fluit_meiden_team})` : '';
+        const tijd = appState.tasks.fluit_meiden_tijd ? ` om ${appState.tasks.fluit_meiden_tijd} uur` : '';
+        fMeidenTekst = `${naam}${team}${tijd}`;
+      }
 
       const aanwezig = appState.players.filter(p => p.status === 'aanwezig').map(p => p.name).join(', ');
       const afwGeoorloofd = appState.players.filter(p => p.status === 'afwezig_geoorloofd').map(p => p.name).join(', ');
